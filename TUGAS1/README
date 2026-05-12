@@ -1,0 +1,143 @@
+ 📁 Portfolio Revana — README
+
+## 🗂️ Struktur Proyek
+
+```
+portfolio_reva/
+├── controller/
+│   ├── Jenis.php          ← CRUD controller untuk tabel jenis (level)
+│   └── Produk.php         ← CRUD controller untuk tabel produk (studies)
+├── css/
+│   └── style.css          ← Stylesheet utama (custom design)
+├── dataset/
+│   └── db_portfolio_reva.sql  ← SQL schema + seed data
+├── img/                   ← Folder foto sekolah (upload)
+├── js/
+│   └── script.js          ← JavaScript utama
+├── models/
+│   ├── Jenis.php          ← Model tabel jenis
+│   ├── Produk.php         ← Model tabel produk
+│   └── User.php           ← Model tabel users & admin
+│
+├── about.php              ← Halaman About (Accordion Bootstrap)
+├── auth.php               ← Middleware autentikasi (session check)
+├── contact.php            ← Halaman Contact (Card Groups Bootstrap)
+├── footer.php             ← Footer — 12 grid, Alerts Bootstrap
+├── header.php             ← Header — 12 grid, Carousel Bootstrap
+├── home.php               ← Halaman Home (Card Horizontal Bootstrap)
+├── index.php              ← Entry point → redirect ke home.php
+├── jenis_form.php         ← Form tambah/edit Level
+├── jenis_hapus.php        ← Handler hapus Level
+├── jenis_list.php         ← List CRUD Level
+├── jenis_simpan.php       ← Handler simpan Level
+├── koneksi.php            ← Koneksi database MySQL
+├── login.php              ← Halaman Login
+├── logout.php             ← Handler logout
+├── menu.php               ← Navbar — 12 grid, Navbar Bootstrap
+├── produk_detail.php      ← Detail Study
+├── produk_form.php        ← Form tambah/edit Study
+├── produk_hapus.php       ← Handler hapus Study
+├── produk_list.php        ← List CRUD Studies
+├── produk_simpan.php      ← Handler simpan Study
+├── produk_tambah.php      ← Redirect ke produk_form.php
+└── sidebar.php            ← Sidebar — 3 grid, List Group Bootstrap
+```
+
+---
+
+## 🗄️ Database
+
+**Nama DB:** `db_portfolio_reva`
+
+### Tabel:
+| Tabel   | Field                                                            |
+|---------|------------------------------------------------------------------|
+| admin   | id, username, password, nama, role, created_at                  |
+| users   | id, username, password, nama, email, role, created_at           |
+| jenis   | id, nama, created_at                                            |
+| produk  | id, nama, idlevel (FK→jenis), keterangan, tahun_lulus, foto_sekolah, created_at |
+
+---
+
+## 🚀 Cara Instalasi
+
+1. **Import database**
+   ```
+   mysql -u root -p < dataset/db_portfolio_reva.sql
+   ```
+   Atau via phpMyAdmin: import file `dataset/db_portfolio_reva.sql`
+
+2. **Konfigurasi koneksi** di `koneksi.php`:
+   ```php
+   $host = "localhost";
+   $user = "root";
+   $pass = "";           // sesuaikan password MySQL Anda
+   $db   = "db_portfolio_reva";
+   ```
+
+3. **Taruh folder** di `htdocs/` (XAMPP) atau `www/` (WAMP)
+
+4. **Akses** via browser: `http://localhost/portfolio_reva/`
+
+---
+
+## 🔐 Akun Default
+
+| Role  | Username | Password  |
+|-------|----------|-----------|
+| Admin | admin    | admin123  |
+| User  | reva    | user123   | (Revana Putri Cahyani) |
+
+---
+
+## 🛡️ Fitur CRUD
+
+### Level (My Studies → Level)
+- Tambah level pendidikan (TK, SD, SMP, SMA, D3, S1, S2, dst)
+- Edit nama level
+- Hapus level (dengan konfirmasi)
+- **Harus login** untuk mengakses
+
+### Studies (My Studies → Studies)
+- Tambah riwayat pendidikan + upload foto sekolah
+- Edit data lengkap
+- Lihat detail
+- Hapus (dengan konfirmasi + auto-hapus file foto)
+- **Harus login** untuk mengakses
+
+---
+
+## 🎨 Design System
+
+- **Font:** Playfair Display (heading) + DM Sans (body)
+- **Warna Utama:** `#1a1a2e` (dark navy) + `#e94560` (red accent)
+- **Framework:** Bootstrap 5.3
+- **Icons:** Font Awesome 6.5
+
+---
+
+## 📐 Layout Grid (sesuai tugas)
+
+```
+[====================================================] header.php (12 grid - Carousel)
+[====================================================] menu.php   (12 grid - Navbar)
+[sidebar.php (3)] [main.php dinamis           (9)]
+[====================================================] footer.php (12 grid - Alerts)
+```
+
+---
+
+## 📋 Checklist Tugas
+
+- [x] Sistem Grid Bootstrap (header, menu, sidebar 3, main 9, footer)
+- [x] Carousel di header
+- [x] Navbar dengan: Home, About Me, Contact Me, My Studies (dropdown), Login/Logout
+- [x] Sidebar dengan List Group Bootstrap
+- [x] Footer dengan Alerts Bootstrap
+- [x] Home: Card Horizontal Bootstrap + foto profil
+- [x] About: Accordion Bootstrap (Hobby, Favorite Menu, Pengalaman Organisasi)
+- [x] Contact: Card Groups Bootstrap + icon sosmed
+- [x] My Studies → Level: CRUD (id, nama)
+- [x] My Studies → Studies: CRUD (id, nama, idlevel FK, keterangan, tahun_lulus, foto_sekolah)
+- [x] Autentikasi sebelum CRUD (session PHP)
+- [x] Login/Logout dengan tampil nama + role user
